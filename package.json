@@ -4,7 +4,7 @@
   "description": "Apresentação comercial Balzani",
   "author": "Balzani",
   "private": true,
-  "version": "1.0.6",
+  "version": "1.0.7",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
@@ -50,11 +50,28 @@
     },
     "dmg": {
       "title": "Apresentação Balzani",
-      "window": { "width": 660, "height": 400 },
+      "window": {
+        "width": 660,
+        "height": 400
+      },
       "contents": [
-        { "x": 130, "y": 170, "type": "file" },
-        { "x": 330, "y": 170, "type": "link", "path": "/Applications" },
-        { "x": 530, "y": 170, "type": "file", "path": "build/Instalar no Mac.command" }
+        {
+          "x": 130,
+          "y": 170,
+          "type": "file"
+        },
+        {
+          "x": 330,
+          "y": 170,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 530,
+          "y": 170,
+          "type": "file",
+          "path": "build/Instalar no Mac.command"
+        }
       ]
     },
     "nsis": {

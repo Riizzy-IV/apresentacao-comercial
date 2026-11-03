@@ -5,7 +5,7 @@
 // estado, priorizando a classe "ALTA".
 export const PARCEIROS_POR_ESTADO = {
   SP: {
-    clientes: ['Diálogo Engenharia', 'Porte Engenharia', 'Plano&Plano', 'TOM Incorporadora'],
+    clientes: ['Diálogo Engenharia', 'Porte Engenharia','TOM Incorporadora'],
   },
   BA: {
     clientes: ['KR Engenharia', 'OKE', 'Villa Boutique', 'Legus'],

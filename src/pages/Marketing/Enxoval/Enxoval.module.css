@@ -13,23 +13,33 @@
   color: #2f79a8;
 }
 
-/* site ao vivo ocupando o painel inteiro (rola por dentro do próprio site) */
-.site {
-  display: block;
+/* site ao vivo ocupando o painel inteiro (rola por dentro do próprio site). O site abre numa tela
+   de 1920 px (layout de desktop, com as margens laterais dele) e é reduzido para o painel de
+   1479×761: escala 1479 / 1920 = 0,77031; altura 761 / 0,77031 = 988 */
+.siteQuadro {
   width: 100%;
   height: 100%;
-  border: 0;
+  overflow: hidden;
   border-radius: 8px;
   background: #fff;
 }
 
-/* pré-carregamento: no tamanho do painel (para o site carregar o que mostraria), fora da tela */
+.site {
+  display: block;
+  width: 1920px;
+  height: 988px;
+  border: 0;
+  transform: scale(0.77031);
+  transform-origin: 0 0;
+}
+
+/* pré-carregamento: no mesmo tamanho do site no painel (para carregar o que mostraria), fora da tela */
 .preaquecer {
   position: absolute;
   left: -4000px;
   top: 0;
-  width: 1479px;
-  height: 761px;
+  width: 1920px;
+  height: 988px;
   border: 0;
   visibility: hidden;
   pointer-events: none;

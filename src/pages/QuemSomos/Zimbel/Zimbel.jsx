@@ -5,9 +5,9 @@ import styles from './Zimbel.module.css';
 
 const PROJECTS = [
   { logo: '/img/zimbel/esperanca.png', logoH: 48, name: 'Esperança Prime',   status: '100% vendido', top: 400, width: 330,
-    unidades: '29 unidades', vgv: 'R$ 9 milhões' },
-  { logo: '/img/zimbel/evolution.png', logoH: 49, name: 'Evolution Tatuapé', status: '90% vendido',  top: 590, width: 330,
-    unidades: '40 unidades', vgv: 'R$ 17 milhões' },
+    unidades: '29 unidades' },
+  { logo: '/img/zimbel/evolution.png', logoH: 49, name: 'Evolution Tatuapé', status: '95% vendido',  top: 590, width: 330,
+    unidades: '40 unidades' },
 ];
 
 export default function Zimbel() {
@@ -63,11 +63,7 @@ export default function Zimbel() {
           <img src={p.logo} alt={p.name} width="141" height={p.logoH} className={styles.projectLogo} />
           <div>
             <p className={styles.projectStatus}>{p.status}</p>
-            <p className={styles.projectInfo}>
-              <span>{p.unidades}</span>
-              <span className={styles.projectSep} />
-              <span><b>{p.vgv}</b> de VGV</span>
-            </p>
+            <p className={styles.projectInfo}>{p.unidades}</p>
           </div>
         </div>
       ))}

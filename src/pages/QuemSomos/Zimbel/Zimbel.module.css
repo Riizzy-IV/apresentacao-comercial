@@ -101,25 +101,11 @@
   font-size: 40px;
 }
 
-/* unidades e VGV: linha menor abaixo do status */
+/* unidades: linha menor abaixo do status */
 .projectInfo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   margin-top: 4px;
   font-size: 20px;
   font-weight: 400;
   text-transform: none;
   white-space: nowrap;
-}
-
-.projectInfo b {
-  font-weight: 700;
-}
-
-.projectSep {
-  width: 5px;
-  height: 5px;
-  flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.6);
 }

@@ -5,7 +5,7 @@ import GroupChips from '../../../components/GroupChips/GroupChips';
 import styles from './Entregaveis.module.css';
 
 const ENTREGAVEIS = [
-  { texto: 'Reuniões de alinhamento via meeting com o diretor de operações', tag: '40~60 min de duração' },
+  { texto: 'Reuniões de alinhamento via meeting com o diretor de operações', tag: '40-60 min de duração cada', nota: '*sem limite' },
 ];
 
 /** Estratégia · Entregáveis (Figma "Tela 45"). */
@@ -44,6 +44,7 @@ export default function Entregaveis() {
           <div className={styles.card} data-anim="card">
             <p className={styles.texto}>{e.texto}</p>
             <span className={styles.tag}>{e.tag}</span>
+            {e.nota && <span className={styles.nota}>{e.nota}</span>}
           </div>
           <img src="/img/estrategia/marcador-entregavel.svg" alt="" width="27.64" height="104"
             className={styles.mark} data-anim="mark" />

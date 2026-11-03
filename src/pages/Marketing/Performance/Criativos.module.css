@@ -36,7 +36,7 @@
   left: 391px;
   top: 195px;
   width: 1529px;
-  height: 740px;
+  height: 770px; /* card (700) + legenda em até duas linhas */
   overflow: hidden;
 }
 
@@ -121,12 +121,14 @@
   object-fit: cover;
 }
 
+/* nome e cliente na mesma linha; se não couberem na largura do card, o cliente desce para a de baixo */
 .legenda {
   margin-top: 16px;
   padding-left: 13px;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 13px;
+  gap: 6px 13px;
   white-space: nowrap;
 }
 

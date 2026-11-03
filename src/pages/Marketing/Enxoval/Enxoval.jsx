@@ -38,7 +38,11 @@ function SiteAoVivo({ url, reserva }) {
     return () => { vivo = false; ctrl.abort(); clearTimeout(timer); window.removeEventListener('offline', off); };
   }, [url]);
 
-  if (online) return <iframe src={url} title="Landing page" className={styles.site} />;
+  if (online) return (
+    <div className={styles.siteQuadro}>
+      <iframe src={url} title="Landing page" className={styles.site} />
+    </div>
+  );
   return reserva
     ? <img src={reserva} alt="" className={styles.print} draggable={false} />
     : <p className={styles.siteOffline}>Conecte-se à internet para ver o site</p>;

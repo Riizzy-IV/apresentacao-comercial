@@ -4,7 +4,7 @@ import styles from './Noticias.module.css';
 
 const QUOTES = [
   {
-    text: 'De corretor de imóveis à empresário do mercado imobiliário',
+    text: 'Balzani acelera vendas de incorporadoras em todo o Brasil',
     card: { left: 621, top: 369.34, height: 129.385 }, angle: 132.14, stop: 50.825, center: true,
     aspas: { left: 827.56, top: 337 },
   },

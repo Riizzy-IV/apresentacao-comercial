@@ -38,7 +38,7 @@ export const ATTA_POPUPS = {
       'Ajustes e modelagens adicionais', 'Humanização interna e externa'],
     itens2: ['Humanização interna e externa', 'Programação da experiência',
       'Espelho de Venda com integração do CRM via API', 'Passeio 3d nas áreas comuns e decorado'],
-    imagem: { src: `${IMG}/totem.webp`, left: 78, top: 304, w: 585, h: 556 },
+    imagem: { src: `${IMG}/totem.webp`, left: 157.7, top: 304, w: 425.5, h: 556 },
   },
   ultra: {
     nome: 'Atta Ultra', logo: { src: '/img/atta3d/atta-ultra.svg', w: 213, h: 54, left: 707, top: 242 },

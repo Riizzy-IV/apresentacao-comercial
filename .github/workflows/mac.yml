@@ -70,8 +70,10 @@ jobs:
           npx electron-builder --mac dir --arm64 --publish never -c.directories.output=diag
           bash testa-app.sh "$(ls -d diag/mac-arm64/*.app)" arm64
 
+      # "Instalar no Mac.command" vai dentro do .dmg e precisa ser executável para abrir com clique duplo
       - name: Gera o .dmg
         run: |
+          chmod +x "build/Instalar no Mac.command"
           npx electron-builder --mac --publish never -c.directories.output=release-mac \
             -c.productName="Apresentacao Balzani"
 

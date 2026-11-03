@@ -52,9 +52,16 @@ O `npm run release` publica a Release e o GitHub Actions gera sozinho o
 (`.github/workflows/mac.yml`; também dá para rodar à mão em Actions › Instalador Mac › Run workflow).
 
 - No Mac o app se chama "Apresentacao Balzani", sem acento: com "Apresentação" ele fecha ao abrir.
-- Sem conta Apple Developer, o app não é reconhecido pela Apple: na primeira vez, clique com o botão
-  direito no app › **Abrir** › **Abrir** (ou Ajustes › Privacidade e Segurança › **Abrir Mesmo Assim**).
-- No Mac não há atualização automática: a cada versão, baixe o `.dmg` novo da Release e reinstale.
+- Sem conta Apple Developer, o app não é reconhecido pela Apple, e no macOS Tahoe (Apple Silicon) ele
+  trava na abertura se for só arrastado para Aplicativos. Para instalar, abra o `.dmg` e clique duas
+  vezes em **Instalar no Mac** (`build/Instalar no Mac.command`): ele pede a senha do Mac, copia o app
+  para Aplicativos sem a marca de "baixado da internet" e abre o app.
+  - Se o macOS bloquear o "Instalar no Mac": botão direito nele › **Abrir** › **Abrir** (ou Ajustes ›
+    Privacidade e Segurança › **Abrir Mesmo Assim**).
+  - Se aparecer que o Terminal não pode alterar apps: ele abre os Ajustes em Privacidade e Segurança ›
+    **Gerenciamento de Apps**; ative o **Terminal**, feche o Terminal (Cmd + Q) e rode de novo.
+- No Mac não há atualização automática: a cada versão, baixe o `.dmg` novo da Release e rode o
+  **Instalar no Mac** de novo (ele substitui a versão antiga).
 
 ## No app
 

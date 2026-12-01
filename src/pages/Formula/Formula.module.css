@@ -109,10 +109,12 @@
 }
 
 /* ===== passo 2: pilares ===== */
+/* Figma: Proxima Nova Extra Wide (indisponível) → Zalando Sans Expanded, ~8% menor */
 .pilarNum {
   position: absolute;
-  font-size: 160px;
-  font-weight: 800;
+  font-family: var(--font-expanded);
+  font-size: 147px;
+  font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
   color: var(--color-orange);
@@ -153,7 +155,8 @@
 .pilarLabel {
   position: absolute;
   left: 1077px;
-  font-size: 64px;
+  font-family: var(--font-expanded);
+  font-size: 59px;
   font-weight: 600;
   line-height: 1.1;
   text-transform: uppercase;

@@ -1,17 +1,20 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTransition } from '../../context/TransitionContext';
-import { SECTIONS, SLIDES, findSection } from '../../data/sections';
+import { SECTIONS, slidesDa, findSection } from '../../data/sections';
+import { useVariante, setVariante } from '../../data/variante';
 import styles from './BottomNav.module.css';
 
 export default function BottomNav() {
   const { pathname } = useLocation();
   const { startTransition } = useTransition();
 
-  const current = findSection(pathname);
-  const slide = SLIDES.indexOf(pathname);
-  const prev = SLIDES[slide - 1];
-  const next = SLIDES[slide + 1];
+  const variante = useVariante();
+  const current = findSection(pathname, variante);
+  const slides = slidesDa(variante);
+  const slide = slides.indexOf(pathname);
+  const prev = slides[slide - 1];
+  const next = slides[slide + 1];
 
   const go = (route) => {
     if (route && route !== pathname) startTransition(route);
@@ -49,7 +52,7 @@ export default function BottomNav() {
             <button
               key={s.route}
               className={`${styles.btn} ${active ? styles.active : ''}`}
-              onClick={() => go(s.entry ?? s.route)}
+              onClick={() => { if (s.variante) setVariante(s.variante); go(s.entry ?? s.route); }}
               aria-current={s === current ? 'page' : undefined}
             >
               <span className={styles.icon}>

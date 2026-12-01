@@ -3,7 +3,8 @@ import { Canvas } from '../ScaleWrapper/ScaleWrapper';
 import SectionSidebar from '../SectionSidebar/SectionSidebar';
 import BottomNav from '../BottomNav/BottomNav';
 import MenuPassos from '../MenuPassos/MenuPassos';
-import { SECTIONS, findGroup, findItem } from '../../data/sections';
+import { findGroup, findItem, findSection } from '../../data/sections';
+import { useVariante } from '../../data/variante';
 
 /**
  * Layout das sub-telas de uma seção: fundo, menu lateral e navegação inferior ficam fixos;
@@ -13,7 +14,9 @@ import { SECTIONS, findGroup, findItem } from '../../data/sections';
  */
 export default function SectionLayout({ route }) {
   const { pathname } = useLocation();
-  const section = SECTIONS.find(s => s.route === route);
+  const variante = useVariante();
+  // a Fórmula Vértice e a VTE dividem as telas: o menu lateral é o da variante ativa
+  const section = findSection(route, variante);
   const item = findItem(pathname);
   const passos = item?.menu && [item.route, ...item.steps].map((rota, i) => ({ rota, label: item.menu[i] }));
 

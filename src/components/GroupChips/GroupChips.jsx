@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { useTransition } from '../../context/TransitionContext';
-import { SECTIONS } from '../../data/sections';
+import { findSection } from '../../data/sections';
+import { useVariante } from '../../data/variante';
 import styles from './GroupChips.module.css';
 
 /**
@@ -11,7 +12,8 @@ import styles from './GroupChips.module.css';
 export default function GroupChips({ group, anim = 'chips' }) {
   const { pathname } = useLocation();
   const { startTransition } = useTransition();
-  const items = SECTIONS.find(s => s.route === '/formula').groups
+  const variante = useVariante();
+  const items = findSection('/formula', variante).groups
     .find(g => g.label === group).items.filter(it => !it.hidden);
 
   return (

@@ -4,17 +4,37 @@ import { gsap } from 'gsap';
 import { Canvas } from '../../components/ScaleWrapper/ScaleWrapper';
 import StageImage from '../../components/StageImage/StageImage';
 import BottomNav from '../../components/BottomNav/BottomNav';
+import { useVariante } from '../../data/variante';
 import styles from './Formula.module.css';
 
-// cantos do quadro central (marcadores azuis)
-const DOTS = [[674, 368], [1242, 368], [674, 606], [1242, 606]];
+// quadro central em volta da logo (linhas verticais + marcadores azuis nos cantos).
+// Fórmula VTE (Figma "Formula Vértice - Tela 1", 885:1438): quadro mais estreito, da largura da logo VTE
+const QUADROS = {
+  vertice: { linhas: [676, 1243], coluna: { left: 679, width: 563 }, dots: [674, 1242] },
+  vte:     { linhas: [754, 1166], coluna: { left: 754, width: 412 }, dots: [751, 1163] },
+};
+const LOGOS = {
+  vertice: { src: '/img/formula/logo-formula.svg', alt: 'Fórmula Vértice Balzani', w: 567, h: 238 },
+  vte:     { src: '/img/formula/logo-vte.svg', alt: 'Fórmula VTE: Venda Total do Estoque', w: 412, h: 240,
+             caixa: { left: 754, top: 371, width: 412, height: 240, transformOrigin: '206px 120px' } },
+};
 
 // passo 2 (Figma "Tela 2"): os três pilares
 const PILARES = [
-  { n: '01', nLeft: 835, nTop: 279, label: 'Estratégia', top: 314 },
-  { n: '02', nLeft: 824, nTop: 432, label: 'Marketing',  top: 464 },
-  { n: '03', nLeft: 824, nTop: 587, label: 'Comercial',  top: 623 },
+  { n: '01', nTop: 279, label: 'Estratégia', top: 314 },
+  { n: '02', nTop: 432, label: 'Marketing',  top: 464 },
+  { n: '03', nTop: 587, label: 'Comercial',  top: 623 },
 ];
+
+// Fórmula VTE: sem Marketing, 01 Performance / 02 Comercial centralizados na mesma área (meia linha abaixo)
+const PILARES_VTE = [
+  { n: '01', nTop: 356, label: 'Performance', top: 391 },
+  { n: '02', nTop: 509, label: 'Comercial',  top: 545 },
+];
+const LINHAS = { vertice: [252, 413, 561, 722], vte: [329, 490, 638] };
+
+// números alinhados à direita, com a ponta entrando um pouco atrás do painel de vidro (x = 1005)
+const NUM_DIREITA = 1030;
 
 // logo: centro (960.5, 489) no passo 1 → centro (409, 489) e 80,4% do tamanho no passo 2
 const LOGO_STEP2 = { x: 409 - 960.5, y: 0, scale: 456 / 567 };
@@ -28,6 +48,11 @@ const LOGO_STEP2 = { x: 409 - 960.5, y: 0, scale: 456 / 567 };
 export default function Formula() {
   const { pathname } = useLocation();
   const step = pathname.endsWith('/pilares') ? 2 : 1;
+  const variante = useVariante();
+  const quadro = QUADROS[variante];
+  const logo = LOGOS[variante];
+  const pilares = variante === 'vte' ? PILARES_VTE : PILARES;
+  const DOTS = quadro.dots.flatMap(x => [[x, 368], [x, 606]]);
   const rootRef = useRef(null);
   const ctxRef = useRef(null);
   const firstStep = useRef(step);
@@ -93,15 +118,16 @@ export default function Formula() {
         {/* passo 1: grade em volta da logo */}
         <div className={styles.layer} data-anim="grid1">
           {/* faixas de vidro: coluna central e banda horizontal */}
-          <div className={styles.column} data-anim="glass" />
+          <div className={styles.column} style={quadro.coluna} data-anim="glass" />
           <div className={styles.band} data-anim="glass" />
 
           <img src="/img/formula/diagonal.svg" alt="" width="2058.79" height="1" className={styles.diagonal} data-anim="diag" />
 
           <div className={styles.lineH} style={{ top: 370 }} data-anim="h" />
           <div className={styles.lineH} style={{ top: 608 }} data-anim="h" />
-          <div className={styles.lineV} style={{ left: 676 }} data-anim="v" />
-          <div className={styles.lineV} style={{ left: 1243 }} data-anim="v" />
+          {quadro.linhas.map(left => (
+            <div key={left} className={styles.lineV} style={{ left }} data-anim="v" />
+          ))}
 
           {DOTS.map(([x, y]) => (
             <span key={`${x}-${y}`} className={styles.dot} style={{ left: x, top: y }} data-anim="dot" />
@@ -110,22 +136,22 @@ export default function Formula() {
 
         {/* passo 2: os três pilares (os números ficam atrás do painel de vidro, como no Figma) */}
         <div className={styles.layer} data-anim="pilares">
-          {PILARES.map(p => (
-            <p key={p.n} className={styles.pilarNum} style={{ left: p.nLeft, top: p.nTop }} data-anim="pilar">{p.n}</p>
+          {pilares.map(p => (
+            <p key={p.n} className={styles.pilarNum} style={{ right: 1920 - NUM_DIREITA, top: p.nTop }} data-anim="pilar">{p.n}</p>
           ))}
           <div className={styles.panel} />
           <div className={styles.panelLineV} />
-          {[252, 413, 561, 722].map(top => (
+          {LINHAS[variante].map(top => (
             <div key={top} className={styles.panelLineH} style={{ top }} />
           ))}
-          {PILARES.map(p => (
+          {pilares.map(p => (
             <p key={p.label} className={styles.pilarLabel} style={{ top: p.top }} data-anim="pilar">{p.label}</p>
           ))}
         </div>
 
         {/* logo: escala a partir do próprio centro */}
-        <div className={styles.logoMove} data-anim="logo-move">
-          <img src="/img/formula/logo-formula.svg" alt="Fórmula Vértice Balzani" width="567" height="238"
+        <div className={styles.logoMove} style={logo.caixa} data-anim="logo-move">
+          <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h}
             className={styles.logo} data-anim="logo" />
         </div>
 

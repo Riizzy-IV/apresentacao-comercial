@@ -129,3 +129,16 @@
 .quoteLine {
   margin-top: -4px; /* gap 14 entre o bloco (aspas + texto) e a linha, no Figma */
 }
+
+/* Fórmula VTE (Figma 885:5849): mesmo layout ~7% menor, para caber a lista de 8 itens */
+.vte .agencias { left: 499.1px; top: 64.07px; gap: 16.78px; }
+.vte .agenciasTitle { font-size: 37.3px; }
+.vte .agenciasList { width: 499.8px; gap: 9.33px; font-size: 22.38px; }
+.vte .agenciasList li,
+.vte .balzaniList li { gap: 9.33px; }
+.vte .highlight { top: 399.34px; width: 857.87px; height: 80.19px; }
+.vte .highlightBar { left: 6.53px; width: 851.34px; height: 80.19px; }
+.vte .highlightAccent { width: 6.53px; height: 80.19px; }
+.vte .balzani { left: 492.57px; top: 407.73px; gap: 21px; }
+.vte .balzaniTitle { font-size: 52.22px; }
+.vte .balzaniList { gap: 9.33px; font-size: 29.84px; }

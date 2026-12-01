@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import FormulaBackground from '../../../components/FormulaBackground/FormulaBackground';
+import { useVariante } from '../../../data/variante';
 import styles from './RoadmapProjeto.module.css';
 
 const IMG = '/img/comercial/roadmap';
@@ -63,6 +64,36 @@ const CARDS = [
   },
 ];
 
+// Fórmula VTE (Figma "Tela 58", 928:1386): o empreendimento já foi lançado, então a linha do tempo vai da
+// assinatura ao início das campanhas e há um card só (Performance + Assessoria Comercial, em duas colunas)
+const L452 = { src: 'divisor-452', width: 452 };
+const CARD_VTE = [[185, 315], [867, 998]];
+const MARCOS_VTE = [
+  { x: 439,  w: 138, label: 'Assinatura', trilho: [[185, 998]] },
+  { x: 669,  label: 'Reunião de Onboarding', trilho: CARD_VTE },
+  { x: 1492, w: 175, label: 'Início das campanhas', final: true, trilho: CARD_VTE },
+];
+const CARDS_VTE = [{
+  caixa: { left: 669, top: 315, width: 1046, height: 552 },
+  titulo: 'Performance + Ass. Comercial', tituloLeft: 700, tituloTop: 337,
+  linha: { src: 'linha-510', width: 510, left: 700, top: 394 },
+  divisoria: { left: 700, top: 602, width: 944 },
+  listas: [
+    { subtitulo: 'Performance', subtituloTop: 411, left: 700, top: 445, divisor: L452,
+      itens: ['Desenvolvimento de criativos (vídeo e estático)', 'Criação e gestão de campanhas do Meta e Google Ads',
+        'Estratégias focadas em geração de leads e autoridade digital'] },
+    { left: 1192, top: 448, divisor: L452,
+      itens: ['Relatórios com insights e análises', 'Reuniões mensais de acompanhamento de resultados',
+        'Acompanhamento diário das métricas relacionadas aos anúncios e campanhas'] },
+    { subtitulo: 'Assessoria Comercial', subtituloTop: 649, left: 700, top: 678, divisor: L452,
+      itens: ['Desenvolvimento e estruturação da área comercial', 'Cliente oculto', 'Implementação de CRM',
+        'Treinamento e acompanhamento semanal com especialista comercial'] },
+    { left: 1192, top: 678, divisor: L452,
+      itens: ['Diagnóstico da operação comercial atual', 'Definição de metas e indicadores de performance',
+        'Estruturação do processo de atendimento do lead'] },
+  ],
+}];
+
 const Marcador = () => (
   <img src="/img/marketing/marcador-lista.svg" alt="" width="14.0007" height="7.64251" className={styles.marcador} />
 );
@@ -70,6 +101,9 @@ const Marcador = () => (
 /** Comercial · Roadmap (Figma "Tela 55"): linha do tempo da assinatura ao lançamento, com os entregáveis de cada fase. */
 export default function RoadmapProjeto() {
   const rootRef = useRef(null);
+  const vte = useVariante() === 'vte';
+  const marcos = vte ? MARCOS_VTE : MARCOS;
+  const cards = vte ? CARDS_VTE : CARDS;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -91,7 +125,7 @@ export default function RoadmapProjeto() {
       {/* linha do tempo: pontilhado horizontal, marcos com etiqueta e trilhos verticais descendo até a barra inferior.
           As linhas de 1px são bordas (não imagens): com a tela reduzida, imagem de 1px some em alguns pontos */}
       <div className={styles.linhaTempo} data-anim="linha" />
-      {MARCOS.map(m => (
+      {marcos.map(m => (
         <Fragment key={m.label}>
           {m.trilho.map(([y0, y1]) => (
             <div key={y0} className={styles.trilho} style={{ left: m.x, top: y0, height: y1 - y0 }} data-anim="trilho" />
@@ -113,12 +147,13 @@ export default function RoadmapProjeto() {
       <img src="/img/comercial/assessoria/seta-circulo.svg" alt="" width="54.2333" height="54.2333"
         className={styles.seta} data-anim="seta" />
 
-      {CARDS.map(c => (
+      {cards.map(c => (
         <div key={c.titulo} className={styles.grupo} data-anim="card">
           <div className={styles.card} style={c.caixa} />
-          <p className={styles.titulo} style={{ left: c.tituloLeft }}>{c.titulo}</p>
+          <p className={styles.titulo} style={{ left: c.tituloLeft, top: c.tituloTop }}>{c.titulo}</p>
           <img src={`${IMG}/${c.linha.src}.svg`} alt="" width={c.linha.width} height="1" className={styles.linhaTitulo}
-            style={{ left: c.linha.left }} />
+            style={{ left: c.linha.left, top: c.linha.top }} />
+          {c.divisoria && <div className={styles.divisoria} style={c.divisoria} />}
           {c.listas.map(l => (
             <Fragment key={l.top}>
               {l.subtitulo && <p className={styles.subtitulo} style={{ left: l.left, top: l.subtituloTop }}>{l.subtitulo}</p>}
@@ -139,14 +174,14 @@ export default function RoadmapProjeto() {
         </div>
       ))}
 
-      {/* estratégia: acompanha todas as fases */}
-      <div className={styles.estrategia} data-anim="card">
+      {/* estratégia: acompanha todas as fases (a VTE não tem) */}
+      {!vte && <div className={styles.estrategia} data-anim="card">
         <p>Estratégia</p>
         <div className={styles.item}>
           <Marcador />
           <span>Reuniões de alinhamento via meeting com o diretor de operações</span>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

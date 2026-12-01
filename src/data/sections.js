@@ -76,6 +76,13 @@ const FORMULA_GROUPS = [
   },
 ];
 
+// Fórmula VTE: sem a Estratégia; do Marketing fica só a Performance (sem a abertura com os 3 cards)
+const FORMULA_GROUPS_VTE = FORMULA_GROUPS
+  .filter(g => g.label !== 'Estratégia')
+  .map(g => (g.label === 'Marketing'
+    ? { ...g, items: g.items.filter(it => it.route === '/marketing/performance') }
+    : g));
+
 export const SECTIONS = [
   {
     route: '/',
@@ -105,6 +112,7 @@ export const SECTIONS = [
     label: 'Fórmula Vértice Balzani',
     icon: '/img/icons/formula.svg', iconActive: '/img/icons/formula-active.svg', iconW: 21, iconH: 20,
     entry: '/objetivo', // o botão da barra abre na 1ª tela (missão), não na logo
+    variante: 'vertice',
     groups: FORMULA_GROUPS,
     children: [
       ...FORMULA_GROUPS[0].items,                                   // Objetivo: missão … Iceberg Balzani
@@ -113,14 +121,36 @@ export const SECTIONS = [
       ...FORMULA_GROUPS.slice(1).flatMap(g => g.items),             // Estratégia, Marketing, Comercial, Roadmap
     ],
   },
+  {
+    // variação da Fórmula Vértice sem a Estratégia e só com a Performance no Marketing: mesmas telas, ativada pelo botão (ver data/variante.js)
+    route: '/formula-vte',
+    label: 'Fórmula VTE',
+    icon: '/img/icons/vte.svg', iconActive: '/img/icons/vte-active.svg', iconW: 25, iconH: 20,
+    entry: '/objetivo',
+    variante: 'vte',
+    groups: FORMULA_GROUPS_VTE,
+    children: [
+      ...FORMULA_GROUPS_VTE[0].items,
+      { route: '/formula', label: 'Fórmula Vértice', intro: true, steps: ['/formula/pilares'] },
+      ...FORMULA_GROUPS_VTE.slice(1).flatMap(g => g.items),
+    ],
+  },
 ];
 
 // `hidden: true` tira a tela das setas e do menu lateral (a rota continua existindo)
-export const SLIDES = SECTIONS.flatMap(s =>
+const slidesDe = secoes => secoes.flatMap(s =>
   s.children
     ? s.children.filter(c => !c.hidden).flatMap(c => [c.route, ...(c.steps ?? [])])
     : [s.route]
 );
+
+/** Seções ativas na variante: a Fórmula Vértice ou a VTE (as duas têm as mesmas telas). */
+export const secoesDa = variante => SECTIONS.filter(s => !s.variante || s.variante === variante);
+
+/** Sequência linear das setas anterior/próximo na variante. */
+export const slidesDa = variante => slidesDe(secoesDa(variante));
+
+export const SLIDES = slidesDa('vertice');
 
 /** Item do menu (sub-tela) ao qual a rota pertence — considerando os passos. */
 export function findItem(pathname) {
@@ -134,8 +164,8 @@ export function findItem(pathname) {
 const under = (pathname, route) => route === pathname || (route !== '/' && pathname.startsWith(route + '/'));
 
 /** Seção (botão da barra inferior) à qual a rota pertence — inclui as telas dos grupos. */
-export function findSection(pathname) {
-  return SECTIONS.find(s => under(pathname, s.route) || s.children?.some(c => under(pathname, c.route)));
+export function findSection(pathname, variante = 'vertice') {
+  return secoesDa(variante).find(s => under(pathname, s.route) || s.children?.some(c => under(pathname, c.route)));
 }
 
 /** Grupo do menu lateral ao qual a rota pertence (seções com `groups`). */

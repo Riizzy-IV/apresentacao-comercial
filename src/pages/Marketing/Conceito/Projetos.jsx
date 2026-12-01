@@ -60,12 +60,13 @@ export default function Projetos({ projetos = PROJETOS, classes = {} }) {
   // entrada do conteúdo (na abertura e a cada troca de projeto); o painel volta ao topo
   useLayoutEffect(() => {
     if (painelRef.current) painelRef.current.scrollTop = 0;
-    const delay = first.current ? 0.2 : 0;
+    // na abertura entra com calma; nas trocas de aba, rápido
+    const inicio = first.current;
     first.current = false;
     const ctx = gsap.context(() => {
-      gsap.timeline({ defaults: { ease: 'power3.out' }, delay })
-        .from('[data-anim="titulo"]', { opacity: 0, x: -20, duration: 0.6 }, 0)
-        .from('[data-anim="painel"]', { opacity: 0, y: 30, duration: 0.8 }, 0.1);
+      gsap.timeline({ defaults: { ease: 'power3.out' }, delay: inicio ? 0.2 : 0 })
+        .from('[data-anim="titulo"]', { opacity: 0, x: -20, duration: inicio ? 0.6 : 0.3 }, 0)
+        .from('[data-anim="painel"]', { opacity: 0, y: inicio ? 30 : 12, duration: inicio ? 0.8 : 0.35 }, inicio ? 0.1 : 0);
     }, contentRef);
     return () => ctx.revert();
   }, [atual, opcao]);

@@ -32,14 +32,14 @@ export function TransitionProvider({ children, overlayColor = '#021c2d' }) {
 
       gsap.fromTo(el, { opacity: 0 }, {
         opacity: 1,
-        duration: 0.4,
+        duration: 0.15,
         ease: 'power2.inOut',
         onComplete: () => {
           navigate(route);
           gsap.to(el, {
             opacity: 0,
-            duration: 0.5,
-            delay: 0.15,
+            duration: 0.2,
+            delay: 0.05,
             ease: 'power2.inOut',
             onComplete: () => {
               busyRef.current = false;
